@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi portafolio web - Usando Bootstrap</title>
+    <!--<link rel="stylesheet" href="style.css">-->
+    <link rel="stylesheet" href="bootstrap.css">
+    <style>
+        .dark-mode {
+            background-color: #000000 !important; /*Fuerza a qu se cambie el color */
+            color: #fff;
+        }
+
+        .dark-mode .card {
+            background-color: #1e1e1e !important;
+            color: #fff;
+        }
+
+        .dark-mode .card-title,
+        .dark-mode h2,
+        .dark-mode h5 {
+            color: #1e8be4 !important;
+        }
+        
+    </style>
+</head>
+
+<body id="body">
+    <header class="bg-primary text-white text-center py-5">
+        <h1 id="main-title">Bienvenido a mi portafolio web</h1>
+        <p>Un espacio para mostrar mis proyectos y habilidades</p>
+        <button class="btn btn-success me-2" onclick="cambiarColor()">Cambiar color</button>
+        <button class="btn btn-success me-2" onclick="cambiarTexto()">Cambiar texto</button>
+        <button class="btn btn-success me-2" onclick="cambiarTema()">Cambiar tema</button>
+    </header>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Portafolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li  class="nav-item">
+                        <a href="#Inicio" class="nav-link">Inicio</a>
+                    </li>
+                    <li  class="nav-item">
+                        <a href="#Acerca de" class="nav-link">Acerca de</a>
+                    </li>
+                    <li  class="nav-item">
+                        <a href="#Proyecto" class="nav-link">Proyectos</a>
+                    </li>
+                    <li  class="nav-item">
+                        <a href="#Contacto" class="nav-link">Contacto</a>
+                    </li>
+                 </ul>               
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <section id="Inicio" class="mb-5">
+            <div class="text-center mb-4">
+                <img src="images/webber.png" alt="Foto de perfil del desarrolador"/>
+            <p class="h5">¡Hola! Soy un apasionado del desarrollo web</p>    
+            </div>
+            <p class="h5">Este es mi espacio personal donde comparto mi viaje en el desarrollo frontend.
+                        Explora mis trabajos no dudes en contratarme
+
+        </section>
+        <section id="Proyecto" class="mb-5">
+                <h2 class="text-center mb-4 text-primary">Mis proyectos</h2>
+                <div class="row" id="proyectos-container">
+                    <!-- Los proyectos se cargarán aquí dinámicamente -->
+                </div>
+            </section>
+            
+            
+            <section id="contacto">
+                <h2 class="text-center mb-4 text-primary">Contacto</h2>
+                <div class="row justify-content-center">
+                    <div class="col-med-8">
+                        <p class="text-center lead">Puedes contactarme a traves de:</p>
+                        <ul class="list-group list-group-flush text-center">
+                            <li class="list-group-item">Email:
+                                <a href="mailto:jvargaso@senati.edu.pe">
+                                    jvargaso@senati.edu.pe
+                                </a>
+                            </li>
+                            <li class="list-group-item">Telefono:
+                                <a href="tel:+51987654321">
+                                    987654321
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
+                </div>
+            </section>
+    </main>
+<footer class="bg-dark text-white text-center py-3 mt5">
+    <p class="mb0">&copy;2025 Mi portafolio web. Todos los derechos los derechos reservados</p>
+</footer>
+<script src="bootstrap.js"></script> 
+  
+
+<script type="module">
+  import { proyectos } from './project.js';
+
+  const proyectosContainer = document.getElementById('proyectos-container');
+
+  function cargarProyectos() {
+    proyectosContainer.innerHTML = '';
+    proyectos.forEach(proyecto => {
+      const proyectoCard = `
+        <div class="col-md-6 col-lg-4 mb-4">
+          <div class="card shadow-sm h-100">
+            <img src="${proyecto.imagen}" alt="${proyecto.titulo}" class="card-img-top h-100"/>
+            <div class="card-body">
+              <h5 class="card-title">${proyecto.titulo}</h5>
+              <p class="card-text">${proyecto.descripcion}</p>
+              <a href="project.html?id=${proyecto.id}" class="btn btn-primary">Ver Proyecto</a>
+            </div>
+          </div>
+        </div>
+      `;
+      proyectosContainer.innerHTML += proyectoCard;
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', cargarProyectos);
+
+  const mainTitle = document.getElementById('main-title');
+
+  function cambiarColor() {
+    mainTitle.style.color = "#30D214";
+  }
+
+  function cambiarTexto() {
+    mainTitle.textContent = "¡Bienvenido a mi sitio web interactivo!";
+  }
+
+  const bodyElementos = document.getElementById('body');
+
+  function cambiarTema() {
+    bodyElementos.classList.toggle('dark-mode');
+  }
+
+  window.cambiarColor = cambiarColor;
+  window.cambiarTexto = cambiarTexto;
+  window.CambiarTema = cambiarTema;
+</script>
+</body>
+</html>
